@@ -2,9 +2,21 @@ export type ProtocolVariant = 'tiny' | 'tiny-prefixed';
 export type LineEncoding = 'rle' | 'raw';
 export type CutLineStyle = 'dashed' | 'hairline' | 'none';
 export type DitherMethod = 'atkinson' | 'floyd' | 'bayer' | 'threshold';
-export type BlockType = 'note' | 'checklist' | 'label' | 'qr' | 'barcode' | 'image';
+export type BlockType =
+  | 'note'
+  | 'checklist'
+  | 'label'
+  | 'qr'
+  | 'barcode'
+  | 'image'
+  | 'calendar'
+  | 'table'
+  | 'divider'
+  | 'sketch';
 export type DensityPreset = 'eco' | 'balanced' | 'dark' | 'custom';
 export type PrintMode = 'auto' | 'text' | 'image';
+export type ChecklistStyle = 'square' | 'circle' | 'dash' | 'number';
+export type DividerStyle = 'dashed' | 'solid' | 'double' | 'dots' | 'ruler' | 'space';
 
 export interface NoteBlock {
   id: string;
@@ -24,11 +36,14 @@ export interface ChecklistBlock {
   id: string;
   type: 'checklist';
   title: string;
-  itemsText: string;
+  itemsText: string; // Supports [x] checked, # SECTION heading, --- divider
   columns: 1 | 2;
   fontSize: number;
+  style: ChecklistStyle;
   showDate: boolean;
   compact: boolean;
+  hideChecked: boolean; // Zero-waste: skip already-completed items when printing
+  inputMode?: 'interactive' | 'bulk';
   trimWhitespace: boolean;
 }
 
@@ -93,13 +108,74 @@ export interface ImageBlock {
   trimWhitespace: boolean;
 }
 
+export interface CalendarBlock {
+  id: string;
+  type: 'calendar';
+  mode: 'month' | 'agenda';
+  year: number;
+  month: number; // 1..12
+  highlightDay: number; // 0 = none
+  mondayStart: boolean;
+  title: string;
+  agendaText: string; // e.g. "09:00 Standup\n11:30 Deep work"
+  showCheckboxes: boolean;
+  border: boolean;
+  trimWhitespace: boolean;
+}
+
+export interface TableBlock {
+  id: string;
+  type: 'table';
+  title: string;
+  rowsText: string; // "Key | Value" per line (also accepts ":" or tab)
+  fontSize: number;
+  showTotal: boolean;
+  totalLabel: string;
+  currency: string;
+  border: boolean;
+  zebra: boolean;
+  trimWhitespace: boolean;
+}
+
+export interface DividerBlock {
+  id: string;
+  type: 'divider';
+  style: DividerStyle;
+  label: string;
+  heightMm: number;
+  trimWhitespace: boolean;
+}
+
+export interface SketchBlock {
+  id: string;
+  type: 'sketch';
+  title: string;
+  dataUrl: string;
+  heightPx: number;
+  brushSize: 2 | 4 | 8;
+  tool: 'pen' | 'eraser';
+  border: boolean;
+  trimWhitespace: boolean;
+}
+
 export type PrintBlock =
   | NoteBlock
   | ChecklistBlock
   | LabelBlock
   | QrBlock
   | BarcodeBlock
-  | ImageBlock;
+  | ImageBlock
+  | CalendarBlock
+  | TableBlock
+  | DividerBlock
+  | SketchBlock;
+
+export interface CustomTemplate {
+  id: string;
+  name: string;
+  createdAt: string;
+  blocks: PrintBlock[];
+}
 
 export interface PrinterSettings {
   protocolVariant: ProtocolVariant;
@@ -121,6 +197,7 @@ export interface PrinterSettings {
   showAllDevices: boolean;
   confirmLongMm: number;
   singlePrintTearMm: number; // Estimated tear-bar overhead for baseline waste calculation
+  copies: number; // 1..5
 }
 
 export interface RollState {

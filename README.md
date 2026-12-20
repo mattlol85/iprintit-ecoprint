@@ -27,15 +27,11 @@ Instead of ads, cloud accounts, and burning 25–35 mm of blank thermal paper on
 ## Features Built to Eliminate Waste
 
 - **Strip Packer Queue:** Combine multiple small labels, notes, lists, and QR cards onto a single cut with dashed scissor lines and pay the tear-bar feed overhead **once** instead of per item.
-- **Live Waste Meter:** Displays packed length (`mm`), single-print baseline (`mm`), exact paper saved (`%` & `mm`), trimmed whitespace rows, and ink fill before you print.
-- **Auto-Trim Blank Edges:** Automatically strips dead white top and bottom rows from every block.
-- **2-Column Eco Checklists:** Cuts grocery and to-do receipt length in half (supports `[x]` checked items).
-- **2-Up / 3-Up & 90° Cable-Flag Labels:** Repeat labels across the 48.8 mm print width or rotate narrow cable flags sideways.
-- **100% Offline QR & Code 128 Barcodes:** Pixel-aligned (zero blur!) URL, **Wi-Fi login card**, vCard, and inventory barcodes — side-by-side layout saves vertical paper.
-- **Smart Image Dithering:** Local-only Atkinson, Floyd-Steinberg, Bayer 4×4, and sharp threshold dithering with contrast/brightness/gamma/invert and max-height controls.
-- **Eco Density Presets & Pre-Retract:** Switch between `Eco Light`, `Balanced`, and `Dark` heat presets, tune tail feed steps, or test `0xA0` pre-print retract.
-- **Roll Tracker & Long-Strip Guard:** Tracks remaining meters on your 6 m roll, lifetime paper saved, local reprint history, and warns before printing unusually long strips.
-- **Built-in GATT Inspector & Simulator:** Works in Dry Run mode on any browser; connects via Web Bluetooth on Chrome/Edge (Android, macOS, Windows, Linux, ChromeOS) or **Bluefy** on iOS. Includes raw hex sender, live TX/RX log, PNG export, and `.bin` packet stream export.
+- **Live Waste Meter & Quick Tear Presets:** Displays packed length (`mm`), single-print baseline (`mm`), exact paper saved (`%` & `mm`), trimmed whitespace rows, and ink fill. One-tap `Tight (~7mm)`, `Balanced (~9mm)`, and `Easy Tear (~15mm)` presets tune tail paper effortlessly.
+- **Interactive List / Checklist Editor:** Add, reorder, edit, and check off items inline, insert bold `# SECTION` headers or `---` rules, switch to bulk paste, choose `☐ / ◯ / — / 1.` styles, tap categorized **Quick-Add** chips (`Grocery`, `Errands`, `Packing`, `Desk / Home`), `Clear done`, or toggle **Hide checked** to avoid reprinting completed items.
+- **10 Practical Offline Block Types:** Notes, Checklists (1/2-col), Labels (1/2/3-up & 90° cable flags), Pixel-aligned QR codes (URL, Wi-Fi card, vCard), Code 128B Barcodes, **Calendar / Month Grid & Time-Block Agenda**, **2-Column Table / Spec Cards with auto-sum**, **Dividers & calibrated 0–45 mm Metric Ruler**, **Freehand 1-bit Sketch Pad**, and **Local Image Dithering** (Atkinson, Floyd-Steinberg, Bayer, Sharp threshold).
+- **11 Built-in Eco Templates + Custom Library:** Save your own reusable strips offline, filter templates by category, and print `1×–5×` copies in one job.
+- **Roll Tracker, History, JSON Backup & GATT Inspector:** Tracks remaining meters on your 6 m roll, lifetime paper saved, local reprint history, full JSON backup export/import, live TX/RX hex log, raw hex sender, 18 mm test print, `Dry Run` simulator animation, and PNG / `.bin` export.
 
 ---
 

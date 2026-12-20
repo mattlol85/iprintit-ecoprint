@@ -1,4 +1,5 @@
 import type {
+  CustomTemplate,
   PrintBlock,
   PrintHistoryEntry,
   PrinterSettings,
@@ -11,6 +12,7 @@ const KEYS = {
   roll: 'iprintit_eco_roll_v1',
   history: 'iprintit_eco_history_v1',
   blocks: 'iprintit_eco_blocks_v1',
+  customTemplates: 'iprintit_eco_custom_templates_v1',
 } as const;
 
 export const DEFAULT_SETTINGS: PrinterSettings = {
@@ -33,6 +35,7 @@ export const DEFAULT_SETTINGS: PrinterSettings = {
   showAllDevices: false,
   confirmLongMm: 180,
   singlePrintTearMm: 26, // Conservative baseline tear-bar feed per separate job
+  copies: 1,
 };
 
 export const DEFAULT_ROLL: RollState = {
@@ -90,7 +93,26 @@ export function loadHistory(): PrintHistoryEntry[] {
 
 export function saveHistory(history: PrintHistoryEntry[]): void {
   try {
-    localStorage.setItem(KEYS.history, JSON.stringify(history.slice(0, 25)));
+    localStorage.setItem(KEYS.history, JSON.stringify(history.slice(0, 30)));
+  } catch {
+    // ignore
+  }
+}
+
+export function loadCustomTemplates(): CustomTemplate[] {
+  try {
+    const raw = localStorage.getItem(KEYS.customTemplates);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveCustomTemplates(templates: CustomTemplate[]): void {
+  try {
+    localStorage.setItem(KEYS.customTemplates, JSON.stringify(templates.slice(0, 30)));
   } catch {
     // ignore
   }
@@ -110,9 +132,39 @@ export function loadBlocks(): PrintBlock[] {
 
 export function saveBlocks(blocks: PrintBlock[]): void {
   try {
-    // Skip persisting huge base64 images if they blow quota
     localStorage.setItem(KEYS.blocks, JSON.stringify(blocks));
   } catch {
     // ignore quota errors cleanly
   }
+}
+
+export interface BackupBundle {
+  version: 1;
+  exportedAt: string;
+  settings: PrinterSettings;
+  roll: RollState;
+  customTemplates: CustomTemplate[];
+  history: PrintHistoryEntry[];
+}
+
+export function exportBackupJson(data: Omit<BackupBundle, 'version' | 'exportedAt'>): string {
+  const bundle: BackupBundle = {
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    ...data,
+  };
+  return JSON.stringify(bundle, null, 2);
+}
+
+export function parseBackupJson(raw: string): BackupBundle {
+  const parsed = JSON.parse(raw);
+  if (!parsed || typeof parsed !== 'object') throw new Error('Invalid backup file');
+  return {
+    version: 1,
+    exportedAt: typeof parsed.exportedAt === 'string' ? parsed.exportedAt : new Date().toISOString(),
+    settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
+    roll: { ...DEFAULT_ROLL, ...(parsed.roll ?? {}) },
+    customTemplates: Array.isArray(parsed.customTemplates) ? parsed.customTemplates : [],
+    history: Array.isArray(parsed.history) ? parsed.history : [],
+  };
 }

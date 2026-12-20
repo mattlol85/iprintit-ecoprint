@@ -20,6 +20,14 @@ export const icons = {
     svg('<path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>', size),
   image: (size = 15) =>
     svg('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>', size),
+  calendar: (size = 15) =>
+    svg('<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>', size),
+  table: (size = 15) =>
+    svg('<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="13" y1="3" x2="13" y2="21"/>', size),
+  divider: (size = 15) =>
+    svg('<line x1="3" y1="12" x2="7" y2="12"/><line x1="10" y1="12" x2="14" y2="12"/><line x1="17" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6" stroke-opacity="0.35"/><line x1="3" y1="18" x2="21" y2="18" stroke-opacity="0.35"/>', size),
+  sketch: (size = 15) =>
+    svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>', size),
   layers: (size = 15) =>
     svg('<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m2 12 8.58 3.91a2 2 0 0 0 1.66 0L22 12"/><path d="m2 17 8.58 3.91a2 2 0 0 0 1.66 0L22 17"/>', size),
   settings: (size = 16) =>
@@ -44,4 +52,8 @@ export const icons = {
   terminal: (size = 15) => svg('<polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/>', size),
   upload: (size = 16) => svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>', size),
   plus: (size = 14) => svg('<path d="M5 12h14"/><path d="M12 5v14"/>', size),
+  save: (size = 14) =>
+    svg('<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>', size),
+  undo: (size = 14) =>
+    svg('<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>', size),
 };

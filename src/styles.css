@@ -1171,3 +1171,196 @@ input[type='range'] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Interactive Checklist Editor */
+.checklist-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.checklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.chk-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+}
+
+.chk-row.section {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.chk-row.divider {
+  background: transparent;
+  border-style: dashed;
+}
+
+.chk-row input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--eco);
+  cursor: pointer;
+}
+
+.chk-input {
+  border: none;
+  background: transparent;
+  padding: 2px 4px;
+  font-size: 12.5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.chk-row.section .chk-input {
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chk-row.checked .chk-input {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+.chk-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 3px;
+}
+
+.chk-row.section .chk-input:focus {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.chk-add-row {
+  display: flex;
+  gap: 6px;
+}
+
+.quick-add-box {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  background: var(--surface-warm);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.quick-add-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.qa-tab {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.qa-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+.quick-add-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.qa-chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 3px 7px;
+  font-size: 11.5px;
+  color: var(--ink);
+  transition: all 0.1s ease;
+}
+
+.qa-chip:hover {
+  border-color: var(--eco);
+  background: var(--eco-soft);
+  color: var(--eco);
+}
+
+/* Sketch Pad */
+.sketch-wrap {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.sketch-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* Templates header & badges */
+.template-save-row {
+  display: flex;
+  gap: 6px;
+}
+
+.template-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.template-cat {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--ink-secondary);
+}
+
+.copies-select {
+  width: 64px;
+  padding: 7px 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+}
