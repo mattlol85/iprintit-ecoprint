@@ -1,0 +1,17 @@
+{
+  "name": "IprintIt EcoPrint",
+  "short_name": "EcoPrint",
+  "description": "Offline Web Bluetooth studio for the IprintIt AW-68 (Tiny Print x5) 57mm thermal printer.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F0EEE9",
+  "theme_color": "#F0EEE9",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
